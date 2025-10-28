@@ -1,0 +1,29 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+/out/
+target/
+
+# Compiled class files
+*.class
+
+# Logs
+*.log
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Eclipse files (if used later)
+.project
+.classpath
+.settings/
+
+# Build tools (if used later)
+.gradle/
+build/

@@ -1,13 +1,21 @@
 public class CashOnDelivery extends Payment {
-    String deliveryAddress;
 
-    public CashOnDelivery(double amount, String currency, String deliveryAddress) {
+    public CashOnDelivery(double amount, String currency) {
         super(amount, currency);
-        this.deliveryAddress = deliveryAddress;
+    }
+
+    @Override
+    public boolean validate() {
+        return amount > 0;
     }
 
     @Override
     public void processPayment() {
-        System.out.println("Cash will be collected at delivery address: "+this.deliveryAddress);
+        if (validate()) {
+            status = "Payment will be collected upon delivery.";
+            System.out.println("Cash on Delivery confirmed for " + amount + " " + currency);
+        } else {
+            System.out.println("Invalid Cash on Delivery payment.");
+        }
     }
 }

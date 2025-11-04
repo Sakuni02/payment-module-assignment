@@ -1,25 +1,37 @@
-public class Payment {
+import java.util.UUID;
+
+public abstract class Payment implements Payable {
     double amount;
     String currency;
     String status;
+    String referenceId;
 
     public Payment(double amount, String currency) {
         this.amount = amount;
         this.currency = currency;
         this.status = "PENDING";
+        this.referenceId = "TXN-" + UUID.randomUUID().toString().substring(0, 6);
     }
 
-    public void processPayment() {
-        System.out.println("Processing generic payment...");
-    }
+    // Abstract method
+    public abstract void processPayment();
 
-    public String generateReceipt() {
-        return "Receipt for amount " + amount + " " + currency;
+    // Concrete method
+    public void generateReceipt() {
+        System.out.println("Receipt for amount " + amount + " " + currency +
+                "\nStatus: " + status +
+                "\nReference ID: " + referenceId);
     }
 
     public void markAsCompleted() {
         this.status = "COMPLETED";
         System.out.println("Payment marked as COMPLETED.");
+    }
+
+    // Implemented from Payable
+    @Override
+    public String getReference() {
+        return this.referenceId;
     }
 
     public double getAmount() {

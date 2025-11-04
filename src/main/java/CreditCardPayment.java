@@ -26,4 +26,5 @@ class CreditCardPayment extends CardPayment implements Discount{
             System.out.println("Invalid Credit Card details.");
         }
     }
+
 }

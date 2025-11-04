@@ -20,5 +20,4 @@ public class BankTransfer extends Payment{
            System.out.println("Bank Transfer Failed: Invalid account number.");
        }
     }
-
 }

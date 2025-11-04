@@ -31,4 +31,5 @@ public class CardPayment extends Payment {
             return true;
         }
     }
+
 }

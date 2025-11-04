@@ -9,6 +9,7 @@ public class CashOnDelivery extends Payment {
         return amount > 0;
     }
 
+
     @Override
     public void processPayment() {
         if (validate()) {

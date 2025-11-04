@@ -27,4 +27,5 @@ class DebitCardPayment extends CardPayment implements Discount {
             System.out.println("Invalid Debit Card details.");
         }
     }
+
 }

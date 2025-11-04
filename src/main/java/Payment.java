@@ -34,6 +34,7 @@ public abstract class Payment implements Payable {
         return this.referenceId;
     }
 
+
     public double getAmount() {
         return amount;
     }
